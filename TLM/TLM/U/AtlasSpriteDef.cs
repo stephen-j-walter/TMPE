@@ -25,5 +25,9 @@
         public bool Equals(AtlasSpriteDef other) {
             return other != null && this.Name == other.Name;
         }
+
+        public override bool Equals(object obj) => Equals(obj as AtlasSpriteDef);
+
+        public override int GetHashCode() => Name != null ? Name.GetHashCode() : 0;
     }
 }

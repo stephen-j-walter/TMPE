@@ -688,7 +688,7 @@ namespace TrafficManager.Manager.Impl {
                                                 prevLaneId,
                                                 isNodeStartNodeOfNextSegment);
                                         if (connected) {
-                                            if (numNextLaneConnectionTransitionDatas < MAX_NUM_TRANSITIONS) {
+                                            if (numNextForcedTransitionDatas < MAX_NUM_TRANSITIONS) {
                                                 nextForcedTransitionDatas[numNextForcedTransitionDatas++].Set(
                                                     nextLaneId,
                                                     nextLaneIndex,

@@ -31,7 +31,7 @@ namespace TrafficManager.Util {
                 SpeedValue? targetSpeed = CalculatePreferedSpeed(segmentId);
                 float defaultSpeed = SpeedLimitManager.Instance.CalculateCustomNetinfoSpeedLimit(segmentId.ToSegment().Info);
 
-                if (targetSpeed != null && targetSpeed.Value.GetKmph() < defaultSpeed) {
+                if (targetSpeed != null && targetSpeed.Value.GameUnits < defaultSpeed) {
                     var action = SetSpeedLimitAction.SetOverride(targetSpeed.Value);
                     SpeedLimitManager.Instance.SetSegmentSpeedLimit(segmentId, action);
                 }

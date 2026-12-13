@@ -390,13 +390,15 @@ namespace TrafficManager.UI.Textures {
                 DestroyTexture(rs.Value.restrictDisabled);
             }
 
+            this.vehicleRestrictions_.Clear();
+
             // Other Restriction signs
             foreach (var rs in this.otherRestrictions_) {
                 DestroyTexture(rs.Value.allow);
                 DestroyTexture(rs.Value.restrict);
             }
 
-            this.parking_.Clear();
+            this.otherRestrictions_.Clear();
 
             this.AttemptedToLoad = false;
         }

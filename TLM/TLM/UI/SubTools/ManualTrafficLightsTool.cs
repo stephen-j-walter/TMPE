@@ -47,6 +47,11 @@ namespace TrafficManager.UI.SubTools {
                 return;
             }
 
+            if (HoveredNodeId == 0) {
+                // nothing hovered: do not set up a simulation for node 0
+                return;
+            }
+
             TrafficLightSimulationManager tlsMan = TrafficLightSimulationManager.Instance;
             TrafficPriorityManager prioMan = TrafficPriorityManager.Instance;
             ref NetNode hoveredNetNode = ref HoveredNodeId.ToNode();

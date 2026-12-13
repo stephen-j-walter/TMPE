@@ -174,7 +174,7 @@ namespace TrafficManager.U {
             List<UITextureAtlas.SpriteInfo> atlasSprites = atlas.sprites;
             // destroy sprites
             for (int i = 0; i < atlasSprites.Count; i++) {
-                Object.DestroyImmediate(atlasSprites[0].texture);
+                Object.DestroyImmediate(atlasSprites[i].texture);
             }
             atlasSprites.Clear();
             // reset map

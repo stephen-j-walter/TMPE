@@ -31,6 +31,12 @@ namespace TrafficManager.Lifecycle {
 
         public static void Load() {
             Log.Info("Loading Traffic Manager: PE Data");
+
+            // Do not let data of a previously loaded game leak into this one
+            // (the fields below are only assigned when the save contains data).
+            _configuration = null;
+            _versionInfoConfiguration = null;
+
             TMPELifecycle.Instance.Deserializing = true;
             bool loadingSucceeded = true;
 

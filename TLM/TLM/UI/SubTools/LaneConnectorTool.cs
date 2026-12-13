@@ -519,7 +519,7 @@ namespace TrafficManager.UI.SubTools {
                         Bezier3 bezier2 = CalculateBezierConnection(hoveredLaneEnd, selectedLaneEnd);
                         // draw backward arrow only:
                         bool connected2 = LaneConnectionManager.Instance.AreLanesConnected(
-                        hoveredLaneEnd.LaneId, selectedLaneEnd.LaneId, selectedLaneEnd.StartNode, group_);
+                        hoveredLaneEnd.LaneId, selectedLaneEnd.LaneId, hoveredLaneEnd.StartNode, group_);
                         DrawLaneCurve(
                             cameraInfo: cameraInfo,
                             bezier: ref bezier2,

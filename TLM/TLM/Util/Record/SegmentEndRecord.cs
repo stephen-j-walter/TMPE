@@ -109,7 +109,7 @@ namespace TrafficManager.Util.Record {
 
             var mappedLanes = SpeedLimitLaneRecord.GetLanes(segmentId);
             int n = arrowLanes_?.Count ?? 0;
-            for (int i = 0; i == n; ++i) {
+            for (int i = 0; i < n; ++i) {
                 arrowLanes_[i]?.Transfer(mappedLanes[i].LaneId);
             }
         }

@@ -163,7 +163,8 @@ namespace TrafficManager.State.Keybinds {
         /// <param name="e"></param>
         /// <returns>true once when user presses the key.</returns>
         public bool KeyDown(Event e) {
-            bool value = Key.IsPressed(e);
+            // honours both the main and the alternate key
+            bool value = IsPressed(e);
             bool ret = value && !prev_value;
             if (ret || !value) {
                 prev_value = value;

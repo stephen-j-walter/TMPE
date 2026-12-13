@@ -957,12 +957,6 @@ namespace TrafficManager.Manager.Impl {
                 return false;
             }
 
-            if (value == TernaryBool.False && Constants.ManagerFactory.LaneConnectionManager.HasUturnConnections(
-                    segmentId,
-                    startNode)) {
-                return false;
-            }
-
             if (near) {
                 segmentRestrictions[segmentId].SetValue(JunctionRestrictionFlags.AllowNearTurnOnRed, startNode, value);
             } else {

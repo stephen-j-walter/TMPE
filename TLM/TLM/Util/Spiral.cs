@@ -49,7 +49,7 @@ namespace TrafficManager.Util {
                 .GetEnumerator();
             _spiralCoordsClockwise = new List<Vector2>(radius * radius);
             _spiralCoordsCounterclockwise = new List<Vector2>(radius * radius);
-            _spiralCoordsClockwiseReadOnly = new ReadOnlyCollection<Vector2>(_spiralCoordsCounterclockwise);
+            _spiralCoordsClockwiseReadOnly = new ReadOnlyCollection<Vector2>(_spiralCoordsClockwise);
             _spiralCoordsCounterclockwiseReadOnly = new ReadOnlyCollection<Vector2>(_spiralCoordsCounterclockwise);
 
             Ensure(radius);

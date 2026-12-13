@@ -39,7 +39,7 @@ namespace TrafficManager.Patch._RoadBaseAI {
             bool doTrafficMeasurement = true;
             if (SavedGameOptions.Instance.simulationAccuracy == SimulationAccuracy.High ||
                 SavedGameOptions.Instance.simulationAccuracy == SimulationAccuracy.Medium) {
-                doTrafficMeasurement = (segmentID & 1) == trafficMeasurementMod;
+                doTrafficMeasurement = (segmentID & 1) == (trafficMeasurementMod & 1);
             } else if (SavedGameOptions.Instance.simulationAccuracy <= SimulationAccuracy.Low) {
                 doTrafficMeasurement = (segmentID & 3) == trafficMeasurementMod;
             }

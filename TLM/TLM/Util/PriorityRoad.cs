@@ -150,11 +150,20 @@ namespace TrafficManager.Util {
                 return null;
             IRecordable record = RecordRoad(segmentList);
 
-            ushort firstNodeId = GetSharedOrOtherNode(segmentList[0], segmentList[1], out _);
-            int last = segmentList.Count - 1;
-            ushort lastNodeId = GetSharedOrOtherNode(segmentList[last], segmentList[last - 1], out _);
-            if (firstNodeId == lastNodeId) {
-                firstNodeId = lastNodeId = 0;
+            ushort firstNodeId;
+            ushort lastNodeId;
+            if (segmentList.Count == 1) {
+                // single segment: both of its nodes are end nodes of the road
+                ref NetSegment onlySegment = ref segmentList[0].ToSegment();
+                firstNodeId = onlySegment.m_startNode;
+                lastNodeId = onlySegment.m_endNode;
+            } else {
+                firstNodeId = GetSharedOrOtherNode(segmentList[0], segmentList[1], out _);
+                int last = segmentList.Count - 1;
+                lastNodeId = GetSharedOrOtherNode(segmentList[last], segmentList[last - 1], out _);
+                if (firstNodeId == lastNodeId) {
+                    firstNodeId = lastNodeId = 0;
+                }
             }
 
             foreach (ushort segmentId in segmentList) {

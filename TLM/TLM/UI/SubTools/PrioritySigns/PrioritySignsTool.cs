@@ -307,9 +307,11 @@ namespace TrafficManager.UI.SubTools.PrioritySigns {
                 bool clicked = !viewOnly && MainTool.CheckClicked();
 
                 ushort removedNodeId = 0;
-                bool showRemoveButton = false;
 
                 foreach (ushort nodeId in currentPriorityNodeIds) {
+                    // must be reset for every node, otherwise nodes enumerated after one
+                    // that has signs would also show (and act on) the remove button
+                    bool showRemoveButton = false;
                     ref NetNode netNode = ref nodeId.ToNode();
 
                     if (!netNode.IsValid()) {

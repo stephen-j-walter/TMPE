@@ -1010,7 +1010,7 @@ namespace TrafficManager.Patch._VehicleAI {
                                     index);
                                 if (logLogic) {
                                     Log._Debug(
-                                        "CustomVehicle.CustomUpdatePathTargetPositions({vehicleID}): " +
+                                        $"CustomVehicle.CustomUpdatePathTargetPositions({vehicleID}): " +
                                         $"nextNodeId={nextNodeId} != 0: Updated node target position. " +
                                         $"targetPos={targetPos}, index={index}");
                                 }

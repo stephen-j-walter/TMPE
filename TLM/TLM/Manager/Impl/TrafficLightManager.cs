@@ -98,7 +98,8 @@ namespace TrafficManager.Manager.Impl {
         public bool AddTrafficLight(ushort nodeId,
                                     ref NetNode node,
                                     out ToggleTrafficLightError reason) {
-            TrafficPriorityManager.Instance.RemovePrioritySignsFromNode(nodeId);
+            // priority signs are removed by SetTrafficLight once the light was actually added;
+            // removing them up front lost the signs if adding the light failed
             return SetTrafficLight(nodeId, true, ref node, out reason);
         }
 

@@ -70,7 +70,12 @@ namespace TrafficManager.UI.SubTools.SpeedLimits.Overlay {
             // TO-DO: https://github.com/CitiesSkylinesMods/TMPE/issues/1469
             if (new RoundaboutMassEdit().TraverseLoop(this.segmentId_, out var segmentList)) {
                 foreach (ushort segId in segmentList) {
-                    SpeedLimitManager.Instance.SetSegmentSpeedLimit(segId, action);
+                    // honour the target (per-segment override vs. default for the road type)
+                    Apply(
+                        segmentId: segId,
+                        netInfo: segId.ToSegment().Info,
+                        action: action,
+                        target: target);
                 }
 
                 return;

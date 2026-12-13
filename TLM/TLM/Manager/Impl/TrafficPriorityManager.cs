@@ -187,8 +187,8 @@ namespace TrafficManager.Manager.Impl {
 
             Log._DebugIf(
                 logPriority,
-                () => "TrafficPriorityManager.MaySegmentHavePrioritySign: segmentId={segmentId}, " +
-                "result={ret}, reason={reason}");
+                () => $"TrafficPriorityManager.MaySegmentHavePrioritySign: segmentId={segmentId}, " +
+                $"result={ret}, reason={reason}");
             return ret;
         }
 

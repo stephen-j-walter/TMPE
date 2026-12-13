@@ -956,7 +956,7 @@ namespace TrafficManager.Manager.Impl {
                     ignoreClosed = ignoreClosed,
                     randomParking = randomParking,
                     stablePath = false,
-                    skipQueue = (vehicleData.m_flags & Vehicle.Flags.Spawned) != 0,
+                    skipQueue = skipQueue,
                 };
 
                 if (CustomPathManager._instance.CustomCreatePath(
@@ -2837,7 +2837,7 @@ namespace TrafficManager.Manager.Impl {
                         "that optimizes overall traffic but optimization is NOT significant -- selecting " +
                         $"bestStayNext1LaneIndex={bestStayNext1LaneIndex}");
 
-                    return bestOptNext1LaneIndex;
+                    return bestStayNext1LaneIndex;
                 }
 
                 // suboptimal safe lane change

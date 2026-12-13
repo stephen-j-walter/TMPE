@@ -52,7 +52,7 @@ namespace TrafficManager.Util.Iterators {
                 throw new Exception($"Unknown ClockDirection '{nameof(clockDirection)}'");
             }
 
-            if (currentSegmentId == 0 || currentSegmentId == initialSegment || ++watchdog == Constants.MAX_SEGMENTS_OF_NODE) {
+            if (currentSegmentId == 0 || currentSegmentId == initialSegment || ++watchdog > Constants.MAX_SEGMENTS_OF_NODE) {
                 return false;
             }
 

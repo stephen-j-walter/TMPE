@@ -846,6 +846,7 @@ namespace TrafficManager.Manager.Impl {
 
         /// <summary>Called by the Lifecycle.</summary>
         public override void OnLevelUnloading() {
+            base.OnLevelUnloading();
             for (uint i = 0; i < cachedLaneSpeedLimits_.Length; ++i) {
                 cachedLaneSpeedLimits_[i] = 0;
             }

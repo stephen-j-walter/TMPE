@@ -756,6 +756,9 @@ namespace TrafficManager.Manager.Impl {
             extVehicle.junctionTransitState = VehicleJunctionTransitState.None;
             extVehicle.recklessDriver = false;
 
+            // force dynamic lane selection parameters to be recalculated if the id is reused
+            extVehicle.dlsReady = false;
+
             if (logVehicleLinking) {
                 Log._Debug($"ExtVehicleManager.OnRelease({extVehicle.vehicleId}) finished: {extVehicle}");
             }
@@ -840,7 +843,9 @@ namespace TrafficManager.Manager.Impl {
                 extVehicle.laneSpeedRandInterval = dls.LaneSpeedRandInterval;
                 extVehicle.maxOptLaneChanges = dls.MaxOptLaneChanges;
                 extVehicle.maxUnsafeSpeedDiff = dls.MaxUnsafeSpeedDiff;
-                extVehicle.minSafeSpeedImprovement = dls.MinSafeSpeedImprovement;
+                // config value is in km/h; lane selection compares against game units
+                extVehicle.minSafeSpeedImprovement =
+                    SpeedValue.FromKmph(dls.MinSafeSpeedImprovement).GameUnits;
                 extVehicle.minSafeTrafficImprovement = dls.MinSafeTrafficImprovement;
             }
 

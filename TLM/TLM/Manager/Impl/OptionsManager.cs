@@ -44,7 +44,7 @@ namespace TrafficManager.Manager.Impl {
 
             var field = typeof(SavedGameOptions).GetField(optionName);
 
-            if (field == null || field.FieldType is not TVal) {
+            if (field == null || field.FieldType != typeof(TVal)) {
                 value = default;
                 return false;
             }

@@ -686,6 +686,7 @@ namespace TrafficManager.UI.SubTools.SpeedLimits.Overlay {
                 bool visible = GeometryUtil.WorldToScreenPoint(worldPos, out Vector3 screenPos);
 
                 if (!visible) {
+                    signColumn += 1f; // keep the following signs in their own grid cell
                     continue;
                 }
 

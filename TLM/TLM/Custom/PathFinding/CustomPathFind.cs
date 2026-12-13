@@ -2861,6 +2861,8 @@ namespace TrafficManager.Custom.PathFinding {
                                     nextSegmentId,
                                     $"ProcessItemCosts: Skipping acute turning angle for {nextLaneInfo.m_laneType} {nextLaneInfo.m_vehicleType}");
                             }
+                            // advance the lane id together with the lane index
+                            nextLaneId = netManager.m_lanes.m_buffer[nextLaneId].m_nextLane;
                             continue;
                         }
 
@@ -3094,6 +3096,8 @@ namespace TrafficManager.Custom.PathFinding {
                             blocked = true;
                             if ((allowedVehicleTypes & VehicleInfo.VehicleType.Plane) != 0)
                             {
+                                // advance the lane id together with the lane index
+                                nextLaneId = nextLane.m_nextLane;
                                 continue;
                             }
                         }

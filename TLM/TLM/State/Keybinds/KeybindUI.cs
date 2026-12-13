@@ -413,7 +413,7 @@ namespace TrafficManager.State.Keybinds {
                     || testSampleCategory == tmpeSetting.Category) {
                     if (tmpeSetting.HasKey(testSample)) {
                         return "TM:PE, "
-                               + Translation.Options.Get("KeybindCategory." + tmpeSetting.Category)
+                               + Translation.Options.Get("KeybindCategory:" + tmpeSetting.Category)
                                + " -- " + CamelCaseSplit(field.Name);
                     }
                 }

@@ -26,8 +26,12 @@ namespace TrafficManager.Util.Record {
 
         public void Transfer(uint laneId) {
             //Log._Debug($"Restore: SetLaneArrows({LaneId}, {arrows_})");
-            if (arrows_ == null)
+            if (arrows_ == null) {
+                // the lane had no custom arrows when recorded: drop any added since
+                LaneArrowManager.Instance.ResetLaneArrows(laneId);
                 return;
+            }
+
             LaneArrowManager.Instance.SetLaneArrows(laneId, arrows_.Value);
         }
 

@@ -82,7 +82,18 @@ namespace TrafficManager.UI.SubTools.SpeedLimits.Overlay {
                         continue;
                     }
 
-                    SpeedLimitsTool.SetSpeedLimit(lane, action);
+                    // honour the target (lane override vs. lane default for the road type)
+                    ushort laneSegmentId = lane.laneId.ToLane().m_segment;
+                    NetInfo laneSegmentInfo = laneSegmentId.ToSegment().Info;
+
+                    Apply(
+                        segmentId: laneSegmentId,
+                        laneIndex: lane.laneIndex,
+                        laneId: lane.laneId,
+                        netInfo: laneSegmentInfo,
+                        laneInfo: laneSegmentInfo.m_lanes[lane.laneIndex],
+                        action: action,
+                        target: target);
                 }
             } else {
                 int slIndexCopy = this.sortedLaneIndex_;
