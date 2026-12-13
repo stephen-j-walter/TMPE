@@ -23,6 +23,40 @@
     <a href="https://github.com/CitiesSkylinesMods/TMPE/blob/11.0/LICENSE"><img src="https://img.shields.io/github/license/CitiesSkylinesMods/TMPE?color=brightgreen&label=open%20source&logoColor=F5F5F5" /></a>
 </p>
 
+## About this fork
+
+> **Unofficial fork.** This is a personal fork of [CitiesSkylinesMods/TMPE](https://github.com/CitiesSkylinesMods/TMPE)
+> (Traffic Manager: President Edition) used to carry bug fixes found during a code review.
+> It is **not** affiliated with or supported by the TM:PE team. The release links, badges and
+> support policy below belong to the upstream project. Please report problems with the
+> upstream mod there, and problems with this fork on this repository's issue tracker.
+
+**Branch `review-bugfixes`** is based on upstream `master` (v11.9.4.1) and contains one commit
+fixing bugs found by reading the code. **It has not been compiled or play-tested** (the game
+assemblies were not available when it was written), so treat it as a proposal, not a release.
+Main changes:
+
+- **Lifecycle / save / options:** scenario new-games took the loaded-game branch (`is not A or B`
+  precedence); data from a previously loaded save could leak into the next game;
+  `OptionsManager.TryGetOptionByName` always failed.
+- **Vehicle / lane logic:** `FindBestLane` returned the wrong lane when the traffic optimization was
+  not significant; the `skipQueue` flag was overridden for parking re-paths; reused vehicle ids kept
+  the previous vehicle's lane-selection parameters; the speed-improvement threshold used the wrong
+  unit when individual driving style was off.
+- **Pathfinder:** two `continue` statements in `ProcessItemCosts` skipped the lane id advance
+  (tram/train/metro acute turns, blocked plane segments).
+- **Rules and tools:** turn-on-red could not be disabled next to U-turn lane connections; priority
+  signs were deleted even when a traffic light could not be added; Shift-clicking speed limits on
+  roundabouts ignored the target; several tool and overlay glitches (priority sign remove button,
+  speed-limit sign placement, lane connector preview, manual lights on empty ground, the
+  Backspace alternate key for "restore defaults").
+- **Utilities:** `Spiral` clockwise list, off-by-one in the node segment iterator and in
+  `SegmentEndRecord.Transfer`, `FixRoad` on single-segment roads, lane arrow undo, texture and
+  sprite-atlas leaks.
+
+See the commit message for the full list. Remaining unfixed findings from the same review are
+not tracked in this repository yet.
+
 ## Notices
 
 * Use [Broken Node Detector](https://steamcommunity.com/sharedfiles/filedetails/?id=1777173984) to find and fix traffic despawning issues and a few other game bugs
