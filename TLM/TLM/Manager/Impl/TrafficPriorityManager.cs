@@ -185,10 +185,12 @@ namespace TrafficManager.Manager.Impl {
                 MaySegmentHavePrioritySign(segmentId, true, out reason)
                 || MaySegmentHavePrioritySign(segmentId, false, out reason);
 
+            // out parameters cannot be captured by the lambda below
+            SetPrioritySignError loggedReason = reason;
             Log._DebugIf(
                 logPriority,
                 () => $"TrafficPriorityManager.MaySegmentHavePrioritySign: segmentId={segmentId}, " +
-                $"result={ret}, reason={reason}");
+                $"result={ret}, reason={loggedReason}");
             return ret;
         }
 
